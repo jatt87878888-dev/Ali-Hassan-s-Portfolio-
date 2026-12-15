@@ -1,0 +1,845 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ali Hassan Iqbal | Software Engineering & Digital Growth Specialist</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            indigo: '#4f46e5',
+                            emerald: '#10b981',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom subtle animations & print styling */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: all 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .glass-nav {
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+
+        /* Print / PDF Resume Optimization */
+        @media print {
+            body {
+                background: #ffffff !important;
+                color: #111827 !important;
+                font-size: 11pt !important;
+            }
+            .no-print {
+                display: none !important;
+            }
+            .print-only {
+                display: block !important;
+            }
+            section {
+                padding-top: 1rem !important;
+                padding-bottom: 1rem !important;
+                page-break-inside: avoid;
+            }
+            .shadow-sm, .shadow-md, .shadow-lg, .shadow-xl {
+                box-shadow: none !important;
+            }
+            .border {
+                border-color: #e5e7eb !important;
+            }
+            .reveal {
+                opacity: 1 !important;
+                transform: none !important;
+            }
+            a {
+                text-decoration: none !important;
+                color: #111827 !important;
+            }
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-300 antialiased selection:bg-indigo-500 selection:text-white">
+
+    <!-- Toast Notification Container (Replaces alert) -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none no-print"></div>
+
+    <!-- Navigation Bar -->
+    <header class="sticky top-0 z-40 w-full glass-nav bg-white/80 dark:bg-slate-950/80 border-b border-slate-200/80 dark:border-slate-800/80 no-print">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Brand Logo -->
+                <a href="#" class="flex items-center gap-2.5 group">
+                    <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-600 to-emerald-500 flex items-center justify-center text-white font-display font-bold text-lg shadow-sm group-hover:scale-105 transition-transform">
+                        AH
+                    </div>
+                    <span class="font-display font-bold text-lg tracking-tight text-slate-900 dark:text-white">
+                        Ali Hassan<span class="text-indigo-600 dark:text-indigo-400">.</span>
+                    </span>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-600 dark:text-slate-300">
+                    <a href="#about" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">About</a>
+                    <a href="#skills" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">Expertise</a>
+                    <a href="#experience" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">Experience</a>
+                    <a href="#education" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">Education</a>
+                    <a href="#leadership" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">Leadership</a>
+                    <a href="#contact" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">Contact</a>
+                </nav>
+
+                <!-- Action Controls -->
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <!-- Theme Toggle -->
+                    <button id="theme-toggle" aria-label="Toggle Dark Mode" class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-900 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-800 border border-slate-200/70 dark:border-slate-800 transition-all">
+                        <i data-lucide="moon" class="w-4 h-4 block dark:hidden"></i>
+                        <i data-lucide="sun" class="w-4 h-4 hidden dark:block text-amber-400"></i>
+                    </button>
+
+                    <!-- Print Resume Quick Button -->
+                    <button onclick="window.print()" class="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold bg-slate-900 dark:bg-white text-white dark:text-slate-900 hover:bg-indigo-600 dark:hover:bg-indigo-500 dark:hover:text-white transition-all shadow-sm">
+                        <i data-lucide="printer" class="w-4 h-4"></i>
+                        <span>Print CV</span>
+                    </button>
+
+                    <!-- Mobile Menu Toggle -->
+                    <button id="mobile-menu-btn" aria-label="Open Navigation Menu" class="md:hidden p-2.5 rounded-xl bg-slate-100 dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200/70 dark:border-slate-800">
+                        <i data-lucide="menu" class="w-5 h-5" id="menu-icon-open"></i>
+                        <i data-lucide="x" class="w-5 h-5 hidden" id="menu-icon-close"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Drawer -->
+        <div id="mobile-menu" class="hidden md:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 px-4 pt-3 pb-5 space-y-2">
+            <a href="#about" class="mobile-link block px-3 py-2.5 rounded-xl text-base font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-900">About</a>
+            <a href="#skills" class="mobile-link block px-3 py-2.5 rounded-xl text-base font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-900">Core Skills & Expertise</a>
+            <a href="#experience" class="mobile-link block px-3 py-2.5 rounded-xl text-base font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-900">Experience & Highlights</a>
+            <a href="#education" class="mobile-link block px-3 py-2.5 rounded-xl text-base font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-900">Education & Certifications</a>
+            <a href="#leadership" class="mobile-link block px-3 py-2.5 rounded-xl text-base font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-900">Leadership</a>
+            <a href="#contact" class="mobile-link block px-3 py-2.5 rounded-xl text-base font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-900">Contact</a>
+            <div class="pt-2">
+                <button onclick="window.print()" class="w-full flex items-center justify-center gap-2 px-4 py-3 rounded-xl text-sm font-semibold bg-indigo-600 text-white hover:bg-indigo-700 transition-colors">
+                    <i data-lucide="file-down" class="w-4 h-4"></i>
+                    <span>Download / Print Resume</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Portfolio Content -->
+    <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+
+        <!-- 1. HERO SECTION -->
+        <section id="about" class="pt-12 pb-16 md:pt-20 md:pb-24 relative">
+            <!-- Subtle Ambient Background Glow -->
+            <div class="absolute top-10 left-1/2 -translate-x-1/2 w-full max-w-2xl h-64 bg-gradient-to-r from-indigo-500/15 via-emerald-500/15 to-indigo-500/15 blur-3xl rounded-full -z-10 pointer-events-none no-print"></div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                <!-- Left Column: Intro & Bio -->
+                <div class="lg:col-span-8 space-y-6">
+                    <!-- Availability & Location Pill -->
+                    <div class="inline-flex flex-wrap items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm text-xs font-medium text-slate-700 dark:text-slate-300">
+                        <span class="flex h-2 w-2 relative">
+                            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                            <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+                        </span>
+                        <span>Open to Opportunities & Collaborations</span>
+                        <span class="text-slate-300 dark:text-slate-700">•</span>
+                        <span class="inline-flex items-center gap-1 text-indigo-600 dark:text-indigo-400 font-semibold">
+                            <i data-lucide="map-pin" class="w-3.5 h-3.5"></i>
+                            Bahawalpur, Pakistan
+                        </span>
+                    </div>
+
+                    <!-- Name & Tagline -->
+                    <div class="space-y-3">
+                        <div class="flex flex-wrap items-baseline gap-x-4 gap-y-1">
+                            <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+                                Ali Hassan Iqbal
+                            </h1>
+                            <span class="text-xl sm:text-2xl font-medium text-slate-400 dark:text-slate-500" dir="rtl" lang="ur">
+                                (علی حسن اقبال)
+                            </span>
+                        </div>
+                        <p class="text-lg sm:text-xl font-semibold bg-gradient-to-r from-indigo-600 to-emerald-600 dark:from-indigo-400 dark:to-emerald-400 bg-clip-text text-transparent">
+                            Software Engineering Student | SEO, Meta Ads &amp; E-Commerce Specialist
+                        </p>
+                    </div>
+
+                    <!-- Short Bio -->
+                    <p class="text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed max-w-2xl">
+                        Pragmatic Software Engineering undergraduate combining technical Python &amp; web automation skills with proven hands-on expertise in Search Engine Optimization (SEO), Meta Ads management, and Etsy e-commerce store growth.
+                    </p>
+
+                    <!-- Call To Action Buttons -->
+                    <div class="flex flex-wrap items-center gap-3.5 pt-2 no-print">
+                        <a href="#experience" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl text-sm font-semibold bg-indigo-600 hover:bg-indigo-700 text-white shadow-md shadow-indigo-600/20 transition-all hover:-translate-y-0.5">
+                            <span>View Projects &amp; Experience</span>
+                            <i data-lucide="arrow-down-right" class="w-4 h-4"></i>
+                        </a>
+                        <a href="#contact" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl text-sm font-semibold bg-white dark:bg-slate-900 text-slate-900 dark:text-white border border-slate-200 dark:border-slate-800 hover:border-indigo-500 dark:hover:border-indigo-500 shadow-sm transition-all hover:-translate-y-0.5">
+                            <i data-lucide="mail" class="w-4 h-4 text-indigo-600 dark:text-indigo-400"></i>
+                            <span>Contact Me</span>
+                        </a>
+                        <button onclick="window.print()" class="inline-flex items-center gap-2 px-5 py-3.5 rounded-xl text-sm font-semibold bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/80 hover:bg-emerald-100 dark:hover:bg-emerald-900/60 transition-all">
+                            <i data-lucide="download" class="w-4 h-4"></i>
+                            <span>Download / Print Resume</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Right Column: Quick Profile Snapshot Card -->
+                <div class="lg:col-span-4">
+                    <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 shadow-sm space-y-5">
+                        <div class="flex items-center gap-4">
+                            <div class="w-16 h-16 rounded-2xl bg-gradient-to-tr from-indigo-600 to-emerald-500 flex items-center justify-center text-white font-display font-extrabold text-2xl shadow-md">
+                                AHI
+                            </div>
+                            <div>
+                                <h2 class="font-display font-bold text-lg text-slate-900 dark:text-white">Profile Overview</h2>
+                                <p class="text-xs text-slate-500 dark:text-slate-400">Tech + Growth Hybrid</p>
+                            </div>
+                        </div>
+
+                        <div class="border-t border-slate-100 dark:border-slate-800 pt-4 space-y-3 text-sm">
+                            <div class="flex items-center justify-between">
+                                <span class="text-slate-500 dark:text-slate-400 flex items-center gap-2">
+                                    <i data-lucide="graduation-cap" class="w-4 h-4 text-indigo-500"></i> Degree
+                                </span>
+                                <span class="font-semibold text-slate-800 dark:text-slate-200">BSSE (5th Sem)</span>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <span class="text-slate-500 dark:text-slate-400 flex items-center gap-2">
+                                    <i data-lucide="award" class="w-4 h-4 text-emerald-500"></i> Certification
+                                </span>
+                                <span class="font-semibold text-slate-800 dark:text-slate-200">NAVTTC Meta Ads</span>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <span class="text-slate-500 dark:text-slate-400 flex items-center gap-2">
+                                    <i data-lucide="shopping-bag" class="w-4 h-4 text-indigo-500"></i> E-Commerce
+                                </span>
+                                <span class="font-semibold text-slate-800 dark:text-slate-200">Etsy Store Ops</span>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <span class="text-slate-500 dark:text-slate-400 flex items-center gap-2">
+                                    <i data-lucide="code-2" class="w-4 h-4 text-emerald-500"></i> Automation
+                                </span>
+                                <span class="font-semibold text-slate-800 dark:text-slate-200">Python &amp; YT Workflows</span>
+                            </div>
+                        </div>
+
+                        <!-- Print-Only Direct Contact Strip -->
+                        <div class="hidden print-only border-t border-slate-200 pt-3 text-xs space-y-1 text-slate-700">
+                            <div><strong>Email:</strong> alihassaniqbal69@gmail.com</div>
+                            <div><strong>Phone:</strong> +92 306 4888684</div>
+                            <div><strong>Location:</strong> Bahawalpur, Pakistan</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. CORE SKILLS & EXPERTISE -->
+        <section id="skills" class="py-16 border-t border-slate-200/70 dark:border-slate-800/70 reveal">
+            <div class="mb-10">
+                <span class="text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">Capabilities</span>
+                <h2 class="font-display text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white mt-1">
+                    Core Skills &amp; Expertise
+                </h2>
+                <p class="text-slate-600 dark:text-slate-400 text-sm sm:text-base mt-2 max-w-2xl">
+                    A multidisciplinary toolkit bridging performance marketing, organic search visibility, and practical software automation.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Category 1: Digital Marketing & Ads -->
+                <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 hover:border-indigo-500/50 transition-all shadow-sm">
+                    <div class="flex items-center gap-3.5 mb-4">
+                        <div class="w-11 h-11 rounded-xl bg-indigo-50 dark:bg-indigo-950/70 text-indigo-600 dark:text-indigo-400 flex items-center justify-center">
+                            <i data-lucide="megaphone" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white">Digital Marketing &amp; Ads</h3>
+                            <p class="text-xs text-slate-500 dark:text-slate-400">Paid acquisition &amp; audience scaling</p>
+                        </div>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 border border-indigo-200/60 dark:border-indigo-800/60">
+                            Meta Ads Campaign Management (NAVTTC Certified)
+                        </span>
+                        <span class="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800/80 text-slate-700 dark:text-slate-300">
+                            Ad Optimization
+                        </span>
+                        <span class="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800/80 text-slate-700 dark:text-slate-300">
+                            Audience Targeting
+                        </span>
+                        <span class="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800/80 text-slate-700 dark:text-slate-300">
+                            Social Media Growth
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Category 2: Search Engine Optimization (SEO) -->
+                <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 hover:border-emerald-500/50 transition-all shadow-sm">
+                    <div class="flex items-center gap-3.5 mb-4">
+                        <div class="w-11 h-11 rounded-xl bg-emerald-50 dark:bg-emerald-950/70 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
+                            <i data-lucide="search" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white">Search Engine Optimization (SEO)</h3>
+                            <p class="text-xs text-slate-500 dark:text-slate-400">Organic ranking &amp; authority building</p>
+                        </div>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200/60 dark:border-emerald-800/60">
+                            Off-Page SEO
+                        </span>
+                        <span class="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800/80 text-slate-700 dark:text-slate-300">
+                            Link Building
+                        </span>
+                        <span class="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800/80 text-slate-700 dark:text-slate-300">
+                            Keyword Strategy
+                        </span>
+                        <span class="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800/80 text-slate-700 dark:text-slate-300">
+                            Content Optimization
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Category 3: E-Commerce Management -->
+                <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 hover:border-indigo-500/50 transition-all shadow-sm">
+                    <div class="flex items-center gap-3.5 mb-4">
+                        <div class="w-11 h-11 rounded-xl bg-indigo-50 dark:bg-indigo-950/70 text-indigo-600 dark:text-indigo-400 flex items-center justify-center">
+                            <i data-lucide="store" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white">E-Commerce Management</h3>
+                            <p class="text-xs text-slate-500 dark:text-slate-400">4–5 months hands-on store operations</p>
+                        </div>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 border border-indigo-200/60 dark:border-indigo-800/60">
+                            Etsy Store Operations
+                        </span>
+                        <span class="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800/80 text-slate-700 dark:text-slate-300">
+                            Product Listing Optimization
+                        </span>
+                        <span class="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800/80 text-slate-700 dark:text-slate-300">
+                            Campaign Scaling
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Category 4: Software & Technical Skills -->
+                <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 hover:border-emerald-500/50 transition-all shadow-sm">
+                    <div class="flex items-center gap-3.5 mb-4">
+                        <div class="w-11 h-11 rounded-xl bg-emerald-50 dark:bg-emerald-950/70 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
+                            <i data-lucide="terminal" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white">Software &amp; Technical Skills</h3>
+                            <p class="text-xs text-slate-500 dark:text-slate-400">Scripting, automation &amp; web engineering</p>
+                        </div>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200/60 dark:border-emerald-800/60">
+                            Python (PyCharm)
+                        </span>
+                        <span class="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800/80 text-slate-700 dark:text-slate-300">
+                            YouTube Automation
+                        </span>
+                        <span class="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800/80 text-slate-700 dark:text-slate-300">
+                            Software Engineering Fundamentals
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. EXPERIENCE & PRACTICAL HIGHLIGHTS -->
+        <section id="experience" class="py-16 border-t border-slate-200/70 dark:border-slate-800/70 reveal">
+            <div class="mb-10">
+                <span class="text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">Track Record</span>
+                <h2 class="font-display text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white mt-1">
+                    Experience &amp; Practical Highlights
+                </h2>
+                <p class="text-slate-600 dark:text-slate-400 text-sm sm:text-base mt-2 max-w-2xl">
+                    Applied execution across e-commerce store management, search marketing, and custom Python workflow automation.
+                </p>
+            </div>
+
+            <div class="space-y-6">
+                <!-- Highlight 1 -->
+                <div class="p-6 sm:p-7 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm relative overflow-hidden">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+                        <div class="flex items-center gap-3">
+                            <span class="w-2.5 h-2.5 rounded-full bg-indigo-600"></span>
+                            <h3 class="font-display font-bold text-lg sm:text-xl text-slate-900 dark:text-white">
+                                Etsy Store Manager &amp; Marketing Specialist
+                            </h3>
+                        </div>
+                        <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-indigo-50 dark:bg-indigo-950/70 text-indigo-700 dark:text-indigo-300 w-fit">
+                            4–5 Months Experience
+                        </span>
+                    </div>
+                    <p class="text-slate-600 dark:text-slate-300 text-sm sm:text-base leading-relaxed">
+                        Managed end-to-end Etsy shop operations, product SEO, and targeted marketing campaigns to drive store visibility and conversions. Handled keyword-enriched product titles, tag optimization, catalog presentation, and iterative performance adjustments to improve organic discovery and buyer engagement.
+                    </p>
+                </div>
+
+                <!-- Highlight 2 -->
+                <div class="p-6 sm:p-7 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm relative overflow-hidden">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+                        <div class="flex items-center gap-3">
+                            <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+                            <h3 class="font-display font-bold text-lg sm:text-xl text-slate-900 dark:text-white">
+                                SEO &amp; Digital Marketing Practitioner
+                            </h3>
+                        </div>
+                        <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-emerald-50 dark:bg-emerald-950/70 text-emerald-700 dark:text-emerald-300 w-fit">
+                            NAVTTC Certified Practice
+                        </span>
+                    </div>
+                    <p class="text-slate-600 dark:text-slate-300 text-sm sm:text-base leading-relaxed">
+                        Executed structured off-page SEO strategies and Meta ad campaigns following specialized NAVTTC training. Built quality backlink profiles, conducted competitive keyword research, and configured audience-targeted Meta advertising funnels focused on measurable reach and cost-efficient conversions.
+                    </p>
+                </div>
+
+                <!-- Highlight 3 -->
+                <div class="p-6 sm:p-7 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm relative overflow-hidden">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+                        <div class="flex items-center gap-3">
+                            <span class="w-2.5 h-2.5 rounded-full bg-indigo-600"></span>
+                            <h3 class="font-display font-bold text-lg sm:text-xl text-slate-900 dark:text-white">
+                                Python &amp; Automation Developer
+                            </h3>
+                        </div>
+                        <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 w-fit">
+                            PyCharm &amp; Workflow Engineering
+                        </span>
+                    </div>
+                    <p class="text-slate-600 dark:text-slate-300 text-sm sm:text-base leading-relaxed">
+                        Built custom Python utility scripts in PyCharm and developed workflows for YouTube automation. Focused on streamlining repetitive content pipelines, automating data handling tasks, and applying core software engineering principles to digital media operations.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. EDUCATION & CERTIFICATIONS -->
+        <section id="education" class="py-16 border-t border-slate-200/70 dark:border-slate-800/70 reveal">
+            <div class="mb-10">
+                <span class="text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">Credentials</span>
+                <h2 class="font-display text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white mt-1">
+                    Education &amp; Certifications
+                </h2>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <!-- Academic Degrees -->
+                <div class="space-y-4">
+                    <h3 class="text-sm font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 flex items-center gap-2">
+                        <i data-lucide="graduation-cap" class="w-4 h-4 text-indigo-500"></i> Academic Background
+                    </h3>
+
+                    <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm">
+                        <div class="flex items-start justify-between gap-3">
+                            <div>
+                                <h4 class="font-display font-bold text-base sm:text-lg text-slate-900 dark:text-white">
+                                    Bachelor of Science in Software Engineering (BSSE)
+                                </h4>
+                                <p class="text-sm font-medium text-indigo-600 dark:text-indigo-400 mt-1">
+                                    The Islamia University of Bahawalpur
+                                </p>
+                            </div>
+                            <span class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-indigo-50 dark:bg-indigo-950/70 text-indigo-700 dark:text-indigo-300 whitespace-nowrap">
+                                5th Semester
+                            </span>
+                        </div>
+                        <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-3">
+                            Core focus on programming fundamentals, object-oriented design, data structures, and web engineering.
+                        </p>
+                    </div>
+
+                    <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm">
+                        <h4 class="font-display font-bold text-base sm:text-lg text-slate-900 dark:text-white">
+                            Intermediate in Computer Science (ICS)
+                        </h4>
+                        <p class="text-sm font-medium text-slate-600 dark:text-slate-300 mt-1">
+                            Superior College
+                        </p>
+                        <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-2">
+                            Completed higher secondary education with specialization in Computer Science and Mathematics.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Professional Certifications -->
+                <div class="space-y-4">
+                    <h3 class="text-sm font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 flex items-center gap-2">
+                        <i data-lucide="badge-check" class="w-4 h-4 text-emerald-500"></i> Specialized Certifications
+                    </h3>
+
+                    <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm">
+                        <div class="flex items-start justify-between gap-3">
+                            <div>
+                                <h4 class="font-display font-bold text-base sm:text-lg text-slate-900 dark:text-white">
+                                    Certification in Digital Marketing &amp; Meta Advertisements
+                                </h4>
+                                <p class="text-sm font-semibold text-emerald-600 dark:text-emerald-400 mt-1">
+                                    NAVTTC (National Vocational &amp; Technical Training Commission)
+                                </p>
+                            </div>
+                            <span class="p-2 rounded-xl bg-emerald-50 dark:bg-emerald-950/70 text-emerald-600 dark:text-emerald-400">
+                                <i data-lucide="award" class="w-5 h-5"></i>
+                            </span>
+                        </div>
+                        <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-3">
+                            Comprehensive practical training in Meta Business Suite, campaign architecture, audience segmentation, and ad analytics.
+                        </p>
+                    </div>
+
+                    <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm">
+                        <div class="flex items-start justify-between gap-3">
+                            <div>
+                                <h4 class="font-display font-bold text-base sm:text-lg text-slate-900 dark:text-white">
+                                    Structured Course in Search Engine Optimization (SEO)
+                                </h4>
+                                <p class="text-sm font-semibold text-indigo-600 dark:text-indigo-400 mt-1">
+                                    Practical Off-Page Optimization
+                                </p>
+                            </div>
+                            <span class="p-2 rounded-xl bg-indigo-50 dark:bg-indigo-950/70 text-indigo-600 dark:text-indigo-400">
+                                <i data-lucide="trending-up" class="w-5 h-5"></i>
+                            </span>
+                        </div>
+                        <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-3">
+                            Hands-on coursework covering authority link acquisition, domain outreach, and search visibility growth strategies.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. LEADERSHIP & EXTRACURRICULARS -->
+        <section id="leadership" class="py-16 border-t border-slate-200/70 dark:border-slate-800/70 reveal">
+            <div class="mb-10">
+                <span class="text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">Community &amp; Campus</span>
+                <h2 class="font-display text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white mt-1">
+                    Leadership &amp; Extracurriculars
+                </h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Role 1 -->
+                <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm flex items-start gap-4">
+                    <div class="w-12 h-12 rounded-2xl bg-rose-50 dark:bg-rose-950/60 text-rose-600 dark:text-rose-400 flex items-center justify-center shrink-0">
+                        <i data-lucide="heart-handshake" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white">
+                            Vice President — Community Blood Donation Team
+                        </h3>
+                        <p class="text-sm text-slate-600 dark:text-slate-300 mt-2 leading-relaxed">
+                            Led donor drives and community mobilization initiatives, coordinating emergency donor responses and raising awareness across student and local networks.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Role 2 -->
+                <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm flex items-start gap-4">
+                    <div class="w-12 h-12 rounded-2xl bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 flex items-center justify-center shrink-0">
+                        <i data-lucide="trophy" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white">
+                            Event Coordinator — Campus &amp; Sports Management
+                        </h3>
+                        <p class="text-sm text-slate-600 dark:text-slate-300 mt-2 leading-relaxed">
+                            Managed campus farewell ceremonies and organized inter-college sports weeks, overseeing logistics, team scheduling, and cross-committee coordination.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. CONTACT SECTION -->
+        <section id="contact" class="py-16 border-t border-slate-200/70 dark:border-slate-800/70 reveal">
+            <div class="mb-10">
+                <span class="text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">Get In Touch</span>
+                <h2 class="font-display text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white mt-1">
+                    Let’s Connect &amp; Collaborate
+                </h2>
+                <p class="text-slate-600 dark:text-slate-400 text-sm sm:text-base mt-2 max-w-2xl">
+                    Available for SEO campaigns, Meta Ads management, Etsy store optimization, or Python automation projects. Click any contact card below to copy instantly.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                <!-- Direct Contact Cards (Click-to-Copy) -->
+                <div class="lg:col-span-5 space-y-4">
+                    <!-- Email Card -->
+                    <div onclick="copyText('alihassaniqbal69@gmail.com', 'Email address')" class="group cursor-pointer p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 hover:border-indigo-500 dark:hover:border-indigo-500 transition-all shadow-sm flex items-center justify-between gap-3">
+                        <div class="flex items-center gap-3.5 min-w-0">
+                            <div class="w-11 h-11 rounded-xl bg-indigo-50 dark:bg-indigo-950/70 text-indigo-600 dark:text-indigo-400 flex items-center justify-center shrink-0">
+                                <i data-lucide="mail" class="w-5 h-5"></i>
+                            </div>
+                            <div class="min-w-0">
+                                <p class="text-xs font-medium text-slate-500 dark:text-slate-400">Email Address (Click to copy)</p>
+                                <p class="text-sm font-semibold text-slate-900 dark:text-white truncate">alihassaniqbal69@gmail.com</p>
+                            </div>
+                        </div>
+                        <span class="p-2 rounded-lg text-slate-400 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 bg-slate-50 dark:bg-slate-800/60 shrink-0 no-print">
+                            <i data-lucide="copy" class="w-4 h-4"></i>
+                        </span>
+                    </div>
+
+                    <!-- Phone / WhatsApp Card -->
+                    <div onclick="copyText('+92 306 4888684', 'Phone / WhatsApp number')" class="group cursor-pointer p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 hover:border-emerald-500 dark:hover:border-emerald-500 transition-all shadow-sm flex items-center justify-between gap-3">
+                        <div class="flex items-center gap-3.5 min-w-0">
+                            <div class="w-11 h-11 rounded-xl bg-emerald-50 dark:bg-emerald-950/70 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0">
+                                <i data-lucide="phone" class="w-5 h-5"></i>
+                            </div>
+                            <div class="min-w-0">
+                                <p class="text-xs font-medium text-slate-500 dark:text-slate-400">Phone / WhatsApp (Click to copy)</p>
+                                <p class="text-sm font-semibold text-slate-900 dark:text-white">+92 306 4888684 <span class="text-xs font-normal text-slate-400">(03064888684)</span></p>
+                            </div>
+                        </div>
+                        <span class="p-2 rounded-lg text-slate-400 group-hover:text-emerald-600 dark:group-hover:text-emerald-400 bg-slate-50 dark:bg-slate-800/60 shrink-0 no-print">
+                            <i data-lucide="copy" class="w-4 h-4"></i>
+                        </span>
+                    </div>
+
+                    <!-- Location Card -->
+                    <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm flex items-center justify-between gap-3">
+                        <div class="flex items-center gap-3.5">
+                            <div class="w-11 h-11 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 flex items-center justify-center shrink-0">
+                                <i data-lucide="map-pin" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs font-medium text-slate-500 dark:text-slate-400">Location</p>
+                                <p class="text-sm font-semibold text-slate-900 dark:text-white">Bahawalpur, Pakistan</p>
+                            </div>
+                        </div>
+                        <a href="https://wa.me/923064888684" target="_blank" rel="noopener noreferrer" class="no-print inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-600 hover:bg-emerald-700 text-white transition-colors">
+                            <span>WhatsApp</span>
+                            <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Interactive Message Form -->
+                <div class="lg:col-span-7 no-print">
+                    <form id="contact-form" class="p-6 sm:p-7 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-4">
+                        <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white">Send a Direct Message</h3>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label for="sender-name" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Your Name</label>
+                                <input type="text" id="sender-name" required placeholder="e.g. Bilal Ahmed" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                            </div>
+                            <div>
+                                <label for="sender-email" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Your Email</label>
+                                <input type="email" id="sender-email" required placeholder="name@example.com" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                            </div>
+                        </div>
+                        <div>
+                            <label for="message-subject" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Inquiry Topic</label>
+                            <select id="message-subject" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                                <option value="Meta Ads & Digital Marketing">Meta Ads &amp; Digital Marketing</option>
+                                <option value="SEO & Off-Page Strategy">SEO &amp; Off-Page Strategy</option>
+                                <option value="Etsy Store Management">Etsy Store Management</option>
+                                <option value="Python / YouTube Automation">Python / YouTube Automation</option>
+                                <option value="General Opportunity">General Opportunity</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="message-body" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Message</label>
+                            <textarea id="message-body" rows="3" required placeholder="Tell me about your project, store, or collaboration opportunity..." class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
+                        </div>
+                        <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+                            <span class="text-xs text-slate-500 dark:text-slate-400">Opens your default email client pre-filled</span>
+                            <button type="submit" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl text-sm font-semibold bg-indigo-600 hover:bg-indigo-700 text-white shadow-sm transition-all">
+                                <i data-lucide="send" class="w-4 h-4"></i>
+                                <span>Compose &amp; Send</span>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-slate-200/80 dark:border-slate-800/80 py-8 mt-8 bg-white/50 dark:bg-slate-950/50 no-print">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-slate-500 dark:text-slate-400">
+            <p>© <span id="year"></span> <strong class="text-slate-800 dark:text-slate-200">Ali Hassan Iqbal</strong>. All rights reserved.</p>
+            <div class="flex items-center gap-5">
+                <a href="#about" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">Top</a>
+                <a href="#skills" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">Skills</a>
+                <a href="#experience" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">Experience</a>
+                <button onclick="window.print()" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors font-medium">Print PDF Resume</button>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Interactive Logic -->
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // Set Current Year
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // 1. Dark / Light Theme Management
+        const htmlEl = document.documentElement;
+        const themeToggleBtn = document.getElementById('theme-toggle');
+
+        // Default to system preference or saved preference
+        const savedTheme = localStorage.getItem('ali-portfolio-theme');
+        if (savedTheme === 'dark' || (!savedTheme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            htmlEl.classList.add('dark');
+        } else {
+            htmlEl.classList.remove('dark');
+        }
+
+        themeToggleBtn.addEventListener('click', () => {
+            htmlEl.classList.toggle('dark');
+            const isDark = htmlEl.classList.contains('dark');
+            localStorage.setItem('ali-portfolio-theme', isDark ? 'dark' : 'light');
+        });
+
+        // 2. Mobile Navigation Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const iconOpen = document.getElementById('menu-icon-open');
+        const iconClose = document.getElementById('menu-icon-close');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        function toggleMobileMenu() {
+            const isHidden = mobileMenu.classList.contains('hidden');
+            if (isHidden) {
+                mobileMenu.classList.remove('hidden');
+                iconOpen.classList.add('hidden');
+                iconClose.classList.remove('hidden');
+            } else {
+                mobileMenu.classList.add('hidden');
+                iconOpen.classList.remove('hidden');
+                iconClose.classList.add('hidden');
+            }
+        }
+
+        mobileMenuBtn.addEventListener('click', toggleMobileMenu);
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                if (!mobileMenu.classList.contains('hidden')) {
+                    toggleMobileMenu();
+                }
+            });
+        });
+
+        // 3. Toast Notification System (Zero alert() calls)
+        function showToast(message) {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = 'pointer-events-auto flex items-center gap-2.5 px-4 py-3 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-sm font-medium shadow-lg border border-slate-700 dark:border-slate-200 transition-all duration-300 transform translate-y-2 opacity-0';
+            toast.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-500"></span><span>${message}</span>`;
+
+            container.appendChild(toast);
+
+            requestAnimationFrame(() => {
+                toast.classList.remove('translate-y-2', 'opacity-0');
+            });
+
+            setTimeout(() => {
+                toast.classList.add('translate-y-2', 'opacity-0');
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+
+        // 4. Click-to-Copy Utility (iFrame-safe fallback included)
+        function copyText(text, label) {
+            try {
+                const tempInput = document.createElement('textarea');
+                tempInput.value = text;
+                tempInput.style.position = 'fixed';
+                tempInput.style.opacity = '0';
+                document.body.appendChild(tempInput);
+                tempInput.select();
+                document.execCommand('copy');
+                document.body.removeChild(tempInput);
+                showToast(`${label} copied: ${text}`);
+            } catch (err) {
+                showToast(`Could not copy ${label}`);
+            }
+        }
+
+        // 5. Contact Form Submission Handler
+        document.getElementById('contact-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const name = document.getElementById('sender-name').value.trim();
+            const email = document.getElementById('sender-email').value.trim();
+            const subject = document.getElementById('message-subject').value;
+            const body = document.getElementById('message-body').value.trim();
+
+            const mailtoSubject = encodeURIComponent(`[Portfolio Inquiry] ${subject} — from ${name}`);
+            const mailtoBody = encodeURIComponent(`Name: ${name}\nEmail: ${email}\nTopic: ${subject}\n\nMessage:\n${body}`);
+
+            showToast('Opening your email client...');
+            window.location.href = `mailto:alihassaniqbal69@gmail.com?subject=${mailtoSubject}&body=${mailtoBody}`;
+        });
+
+        // 6. Subtle Scroll Reveal Animation
+        const revealElements = document.querySelectorAll('.reveal');
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    revealObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.1 });
+
+        revealElements.forEach(el => revealObserver.observe(el));
+    </script>
+</body>
+</html>
